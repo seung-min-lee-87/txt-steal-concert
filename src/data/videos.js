@@ -60,6 +60,7 @@ export const VIDEOS = {
   'yj-fxxking-star': { id: 'wNBzt5O1iyw', kind: 'MV', dur: 184 }, // YEONJUN (연준) 'Fxxking Star' Official MV
   'geunari-omyeon': { id: 'FtEgUrOTkXM', kind: 'MV', dur: 246 }, // [언젠가는 슬기로울 전공의생활 OST Part 9] 투모로우바이투게더 - 그날이 오면 MV
   // 일본어 버전 (공식 음원 또는 MV)
+  'crown-jp': { id: 'o-Ong-FkjLU', kind: '공식 음원', dur: 231 }, // CROWN (Japanese Version)
   'run-away-jp': { id: '2u8ExBR-RbQ', kind: 'MV', dur: 220 }, // '9と4分の3番線で君を待つ (Run Away) [Japanese Ver.]' Official MV
   'angel-or-devil-jp': { id: 'XTUdPchmDgk', kind: '공식 음원', dur: 233 }, // Angel Or Devil (Japanese Version)
   'drama-jp': { id: 'CRZJ5ZTR56s', kind: '공식 음원', dur: 210, mv: 'UUOGVgComrU' }, // Drama (Japanese Version) / 'Drama [Japanese Ver.]' Official MV
