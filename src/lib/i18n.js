@@ -162,6 +162,7 @@ const EN = {
   '사용자 정리 셋리스트 (2026.12.20 후쿠오카 2일차)': 'Fan-compiled setlist (Fukuoka Day 2, Dec 20, 2026)',
   '사용자 정리 셋리스트 (2026.12.19 후쿠오카 1일차)': 'Fan-compiled setlist (Fukuoka Day 1, Dec 19, 2026)',
   '가사 언어': 'Lyrics language',
+  '↓ 지금 가사로': '↓ Back to current line',
   '📺 일본 방송 「CDTV Live! Live!」 무대예요.': '📺 Stage from the Japanese TV show “CDTV Live! Live!”.',
   '📣 ACT : PROMISE 도쿄': '📣 ACT : PROMISE Tokyo',
   '🎤 ACT : PROMISE 도쿄 콘서트 무대예요. 팬들 응원 소리를 들으며 따라 해 보세요.': '🎤 ACT : PROMISE Tokyo concert stage. Follow along with the fans cheering.',

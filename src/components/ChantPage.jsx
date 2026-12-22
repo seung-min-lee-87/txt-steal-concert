@@ -243,14 +243,42 @@ function ChantDetail({ song, go }) {
   const prev = SONG_MAP[CHANT_ORDER[idx - 1]]
   const next = SONG_MAP[CHANT_ORDER[idx + 1]]
 
+  // 직접 스크롤하면 자동 따라가기를 잠시 멈춘다 (영상 보러 위로 올라갔다가 끌려 내려오지 않게)
+  const [held, setHeld] = useState(false)
   useEffect(() => {
-    if (!follow || active < 0 || !player.playing) return
+    const hold = () => setHeld(true)
+    const onKey = (e) => ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'].includes(e.key) && hold()
+    window.addEventListener('wheel', hold, { passive: true })
+    window.addEventListener('touchmove', hold, { passive: true })
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('wheel', hold)
+      window.removeEventListener('touchmove', hold)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [])
+  function scrollToActive(behavior = 'smooth') {
     const el = listRef.current?.querySelector(`[data-idx="${active}"]`)
     if (!el) return
     const r = el.getBoundingClientRect()
-    // 화면 가운데 근처에 오도록 부드럽게 스크롤 (데스크톱은 응원법 칸만 스크롤)
-    window.scrollBy({ top: r.top - window.innerHeight * 0.42, behavior: 'smooth' })
+    // 화면 가운데 근처에 오도록 부드럽게 스크롤
+    window.scrollBy({ top: r.top - window.innerHeight * 0.42, behavior })
+  }
+  useEffect(() => {
+    if (!follow || active < 0 || !player.playing) return
+    if (held) {
+      // 직접 스크롤해서 지금 가사로 돌아왔으면 다시 따라가기
+      const el = listRef.current?.querySelector(`[data-idx="${active}"]`)
+      const r = el?.getBoundingClientRect()
+      if (r && r.top > window.innerHeight * 0.15 && r.bottom < window.innerHeight * 0.8) setHeld(false)
+      return
+    }
+    scrollToActive()
   }, [active, follow, player.playing])
+  function backToNow() {
+    setHeld(false)
+    scrollToActive()
+  }
 
   function toggleFollow() {
     setFollow(!follow)
@@ -404,6 +432,7 @@ function ChantDetail({ song, go }) {
               <button
                 disabled={c.t == null || !player.ready}
                 onClick={() => {
+                  setHeld(false)
                   player.seek(Math.max(0, c.t - offset - 0.3))
                   player.play()
                 }}
@@ -441,6 +470,11 @@ function ChantDetail({ song, go }) {
         </p>
       </div>
 
+      {player.ready && follow && held && player.playing && (
+        <button className="back-to-now" onClick={backToNow}>
+          {tr('↓ 지금 가사로')}
+        </button>
+      )}
       {player.ready && (
         <div className="mini-player">
           <button className="icon-btn" onClick={() => player.seek(player.getTime() - 5)} aria-label={tr('5초 뒤로')}>
