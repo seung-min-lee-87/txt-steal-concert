@@ -7,6 +7,7 @@ import { isKo, tr } from '../lib/i18n'
 // first: true 를 붙이면 그 무대 영상이 맨 앞 버튼(처음 열었을 때 나오는 영상)이 된다.
 // 관객이 있던 시기(2019~2020.2, 2022.5~) 방송사 공식 채널 영상만 골랐다.
 export const STAGES = {
+  'setsuna-hanabi': [{ id: 'Pdjff9L2ZUQ', show: 'Premium Release Show', label: '📣 Premium Release Show', note: '🎤 일본 싱글 발매 기념 「Premium Release Show」 무대예요.' }],
   'moa-diary-jp': [{ id: 'J5UOPM3f8NA', show: 'TOKYO DOME', label: '📣 도쿄돔 콘서트', note: '🎤 도쿄돔 콘서트 영상이에요. 팬들 응원 소리를 들으며 따라 해 보세요.' }],
   'angel-bite': [{ id: 'WdfGrwyNtCY', show: '인기가요', date: '2026-11-29' }],
   'magic': [{ id: 'UdtLBpFJE5c', show: '엠카운트다운', date: '2021-06-17' }],
@@ -34,7 +35,7 @@ export const STAGES = {
   'crown': [{ id: 'KjFowwKfVuI', show: '뮤직뱅크', date: '2019-03-29' }],
   'cat-dog': [{ id: 'IzWug96-zNE', show: '뮤직뱅크', date: '2019-05-03' }],
   'new-rules': [{ id: 'qqZD4gVOgj4', show: '쇼챔피언', label: '📣 쇼챔 EP.338' }],
-  'run-away': [{ id: 'ZGuYGJ7Liss', show: '뮤직뱅크', date: '2019-11-15' }],
+  'run-away': [{ id: 'ZGuYGJ7Liss', show: '뮤직뱅크', date: '2019-11-15' }, { id: 'Z6lhY-W9s10', show: 'Best Artist 2020', label: '📺 Best Artist 2020', note: '📺 일본 방송 「Best Artist 2020」 무대예요.' }],
   'angel-or-devil': [{ id: '3_FAG693htE', show: '뮤직뱅크', date: '2019-11-29' }],
   'loser-lover': [{ id: 'LCL6nKq_ako', show: '뮤직뱅크', date: '2021-08-20' }, { id: 'BC05GyNpBcA', show: '더 시즌즈 밴드', date: '2024-11-08' }],
   'opening-sequence': [{ id: 'i2S9ngIFMQE', show: '컴백쇼', date: '2022-05-09', note: '📺 Mnet 컴백쇼 「Thursday’s Child」 풀캠 영상이에요.' }, { id: 'CZmUIA6r5tQ', show: '뮤직뱅크', date: '2022-05-20' }],

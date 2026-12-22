@@ -162,6 +162,8 @@ const EN = {
   '사용자 정리 셋리스트 (2026.12.20 후쿠오카 2일차)': 'Fan-compiled setlist (Fukuoka Day 2, Dec 20, 2026)',
   '사용자 정리 셋리스트 (2026.12.19 후쿠오카 1일차)': 'Fan-compiled setlist (Fukuoka Day 1, Dec 19, 2026)',
   '가사 언어': 'Lyrics language',
+  '📺 일본 방송 「Best Artist 2020」 무대예요.': '📺 Stage from the Japanese TV show “Best Artist 2020”.',
+  '🎤 일본 싱글 발매 기념 「Premium Release Show」 무대예요.': '🎤 Stage from the Japanese single “Premium Release Show”.',
   '📣 도쿄돔 콘서트': '📣 Tokyo Dome concert',
   '🎤 도쿄돔 콘서트 영상이에요. 팬들 응원 소리를 들으며 따라 해 보세요.': '🎤 Tokyo Dome concert footage. Follow along with the fans cheering.',
   'TXT 일본 공식 사이트 응원방법 (캡처 제공) · 가사·시간: lrclib.net': 'TXT Japan official site fanchant guide · lyrics & timing: lrclib.net',
