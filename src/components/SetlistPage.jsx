@@ -115,7 +115,7 @@ export default function SetlistPage({ go, hasCheer }) {
                     if (!encore) n += 1
                     return (
                       <li key={g.name + i}>
-                        <SongRow song={song} go={go} num={encore ? `E${i + 1}` : n} jpVer={it.jpVer} by={it.by} hasCheer={hasCheer} />
+                        <SongRow song={song} go={go} num={encore ? `E${i + 1}` : n} jpVer={it.jpVer} by={it.by} day={it.day} hasCheer={hasCheer} />
                       </li>
                     )
                   })}
@@ -164,7 +164,7 @@ export default function SetlistPage({ go, hasCheer }) {
   )
 }
 
-function SongRow({ song, go, num, jpVer, by, hasCheer, full = false }) {
+function SongRow({ song, go, num, jpVer, by, day, hasCheer, full = false }) {
   const link = songLink(song.id)
   const Row = link ? 'button' : 'div'
   return (
@@ -179,6 +179,7 @@ function SongRow({ song, go, num, jpVer, by, hasCheer, full = false }) {
           {full ? song.title : song.short || song.title}
           {jpVer && <span className="ver"> (Japanese ver.)</span>}
           {by && <span className="by"> ({trData(by)})</span>}
+          {day && <span className="day-tag">{day}</span>}
         </span>
         <span className="row-meta">
           <AlbumChip album={song.album} small />

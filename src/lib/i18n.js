@@ -148,6 +148,8 @@ const EN = {
   '사용자 정리 셋리스트 (2026.11.13–15 서울 공연)': 'Fan-compiled setlist (Seoul, Nov 13–15, 2026)',
   '사용자 정리 셋리스트 (2026.12.20 후쿠오카 2일차)': 'Fan-compiled setlist (Fukuoka Day 2, Dec 20, 2026)',
   '사용자 정리 셋리스트 (2026.12.19 후쿠오카 1일차)': 'Fan-compiled setlist (Fukuoka Day 1, Dec 19, 2026)',
+  '사용자 정리 셋리스트 (2026.12.19–20 후쿠오카 2회)': 'Fan-compiled setlist (Fukuoka, Dec 19–20, 2026)',
+  '앵콜에서 날짜가 붙은 곡은 그날만 불렀어요. 날짜가 없는 곡은 이틀 모두 불렀어요.': 'In the encore, songs with a date were performed only that day. Songs without a date were performed on both days.',
 
   // 아이콘 설명·뱃지
   타이틀곡: 'Title track',

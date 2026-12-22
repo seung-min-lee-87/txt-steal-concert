@@ -8,6 +8,8 @@
 const s = (song, jpVer = false) => ({ song, jpVer })
 // by: 원곡 멤버가 아닌 다른 멤버가 부른 경우 그 멤버
 const by = (song, member) => ({ song, jpVer: false, by: member })
+// 여러 날 공연을 합친 셋리스트에서 그날만 부른 곡
+const day = (song, d, jpVer = false) => ({ song, jpVer, day: d })
 const list = (...ids) => ids.map((id) => s(id))
 
 export const TOURS = [
@@ -64,46 +66,16 @@ export const TOURS = [
 
 export const SETLISTS = [
   {
-    id: 'fukuoka-2026-day1',
-    tourKey: 'steal-the-wind',
-    city: '후쿠오카',
-    region: 'JP',
-    label: '2026 STEAL THE WIND 후쿠오카 (12/19)',
-    tour: 'TOMORROW X TOGETHER WORLD TOUR <STEAL THE WIND> IN JAPAN',
-    date: '2026-12-19',
-    venue: 'MIZUHO PayPay Dome FUKUOKA',
-    source: '사용자 정리 셋리스트 (2026.12.19 후쿠오카 1일차)',
-    groups: [
-      {
-        name: '본 공연',
-        items: [
-          s('storm-is'), s('take-me-to-nirvana'), s('setsuna-hanabi'),
-          s('bed-of-thorns'), s('the-next-after-next'), s('just-one-more-day'),
-          s('hate-it-or-love-it'), s('tinnitus'), by('the-killa', '연준, 수빈'), by('quarter-life', '범규, 태현, 휴닝카이'),
-          s('thursdays-child'), by('sweetest-escape', '연준, 태현, 휴닝카이'), by('touch-the-sky', '수빈, 범규'), s('so-what'), s('higher-love'),
-          s('yj-ice-cream'), s('yj-fxxking-star'),
-          s('beautiful-strangers', true), s('deja-vu', true), s('sugar-rush-ride', true), s('good-boy-gone-bad', true),
-          s('0x1-lovesong', true), s('run-away', true),
-        ],
-      },
-      {
-        name: '앵콜',
-        items: [
-          s('angel-bite'), s('crown'), s('nice-to-meet-ya'), s('where-do-you-go'), s('loser-lover'), s('see-you-there-tomorrow'), s('sweet-dreams'),
-        ],
-      },
-    ],
-  },
-  {
     id: 'fukuoka-2026-steal-the-wind',
     tourKey: 'steal-the-wind',
     city: '후쿠오카',
     region: 'JP',
-    label: '2026 STEAL THE WIND 후쿠오카 (12/20)',
+    label: '2026 STEAL THE WIND 후쿠오카',
     tour: 'TOMORROW X TOGETHER WORLD TOUR <STEAL THE WIND> IN JAPAN',
-    date: '2026-12-20',
+    date: '2026-12-19',
     venue: 'MIZUHO PayPay Dome FUKUOKA',
-    source: '사용자 정리 셋리스트 (2026.12.20 후쿠오카 2일차)',
+    source: '사용자 정리 셋리스트 (2026.12.19–20 후쿠오카 2회)',
+    notes: ['앵콜에서 날짜가 붙은 곡은 그날만 불렀어요. 날짜가 없는 곡은 이틀 모두 불렀어요.'],
     groups: [
       {
         name: '본 공연',
@@ -120,7 +92,9 @@ export const SETLISTS = [
       {
         name: '앵콜',
         items: [
-          s('crown', true), s('angel-bite'), s('loser-lover'), s('kitto-zutto'), s('no-rules'), s('moa-diary', true), s('ito'), s('sweet-dreams'),
+          s('angel-bite'), s('crown', true), day('nice-to-meet-ya', '12/19'), day('where-do-you-go', '12/19'),
+          s('loser-lover'), day('kitto-zutto', '12/20'), day('no-rules', '12/20'), day('see-you-there-tomorrow', '12/19'),
+          day('moa-diary', '12/20', true), day('ito', '12/20'), s('sweet-dreams'),
         ],
       },
     ],
