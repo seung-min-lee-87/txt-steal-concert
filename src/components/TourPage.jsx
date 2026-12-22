@@ -3,6 +3,10 @@ import { ALBUM_NEWS, FLAGS, SHOWS, TOUR } from '../data/tour'
 import { loadJSON, saveJSON } from '../lib/storage'
 import { loadYouTubeAPI } from '../lib/usePlayer'
 import { tr, trData } from '../lib/i18n'
+import { SETLISTS } from '../data/setlists'
+
+// 가장 최근 공연의 세트리스트 (세트리스트 화면은 진행 중인 투어의 최근 공연부터 연다)
+const LATEST_SETLIST = [...SETLISTS].sort((a, b) => b.date.localeCompare(a.date))[0]
 
 const POSTERS = [
   { src: '/images/poster-seoul.webp', alt: '서울 공연 포스터' },
@@ -63,6 +67,7 @@ export default function TourPage({ go }) {
   const featured = (next.length ? next : SHOWS).slice(0, 3)
   const others = SHOWS.filter((s) => !featured.includes(s))
   const [picked, setPicked] = useState(null)
+  const [allAreas, setAllAreas] = useState(false)
   const pickedShow = others.find((s) => s.id === picked)
   const pickedRef = useRef(null)
   useEffect(() => {
@@ -99,7 +104,7 @@ export default function TourPage({ go }) {
               {tr('📣 응원법 보러 가기')}
             </button>
             <button className="btn ghost" onClick={() => go('#/setlist')}>
-              {tr('📝 지난 세트리스트')}
+              {tr('📝 {city} 세트리스트 (최신)', { city: trData(LATEST_SETLIST.city) })}
             </button>
           </div>
         </div>
@@ -115,7 +120,7 @@ export default function TourPage({ go }) {
 
       <h3 className="sub-title">{tr('다른 도시')} <span className="en">More Cities</span></h3>
       <div className="city-areas">
-        {AREAS.map((area) => {
+        {AREAS.filter((a) => allAreas || ['Korea', 'Japan', 'Asia'].includes(a.id)).map((area) => {
           const list = others.filter((s) => s.area === area.id)
           if (!list.length) return null
           return (
@@ -143,6 +148,11 @@ export default function TourPage({ go }) {
           )
         })}
       </div>
+      {!allAreas && others.some((s) => !['Korea', 'Japan', 'Asia'].includes(s.area)) && (
+        <button className="btn ghost more-areas" onClick={() => setAllAreas(true)}>
+          {tr('+ 북미·유럽 더 보기')}
+        </button>
+      )}
       {pickedShow && (
         <div className="show-grid picked-show" ref={pickedRef}>
           <ShowCard show={pickedShow} going={going} toggle={toggle} today={today} />

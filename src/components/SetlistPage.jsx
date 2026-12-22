@@ -50,7 +50,10 @@ export default function SetlistPage({ go, hasCheer }) {
         {tr('STEAL THE WIND 서울 공연과 지난 콘서트들의 서울·일본 공연을 모아뒀어요. ')}
         {tr(FEATURES.practice ? '곡을 누르면 응원법(없으면 연습 화면)으로 가요.' : '응원법이 있는 곡(📣)을 누르면 응원법 화면으로 가요.')}
       </p>
-      <Legend />
+      <details className="legend-toggle">
+        <summary>{tr('ℹ️ 아이콘 설명')}</summary>
+        <Legend />
+      </details>
 
       <div className="tabs" role="tablist" aria-label={tr('투어 선택')}>
         {TOURS.map((t) => (

@@ -35,7 +35,9 @@ function melonUrl(song) {
 }
 
 export default function ChantPage({ songId, go }) {
-  const id = resolveChantId(songId)
+  let id = resolveChantId(songId)
+  // 일본어 모드: 일본어 버전이 있는 곡은 일본어 버전이 먼저 (한국어 버튼을 누르면 그 뒤로는 한국어)
+  if (id && isJa() && JP_VERSIONS[id] && loadJSON('lyrics-lang', 'ja') !== 'ko') id = JP_VERSIONS[id]
   // 주소가 조금 틀렸으면(예: sugar-rush-ridez, sugar-rush) 맞는 곡 주소로 바꿔 둔다
   useEffect(() => {
     if (id && id !== songId) window.history.replaceState(null, '', `#/chant/${id}`)
@@ -266,10 +268,10 @@ function ChantDetail({ song, go }) {
         <Badges song={SONG_MAP[baseId] || song} jpVer={!!JP_BASE[song.id]} />
         {jpId && (
           <div className="seg lang-seg" role="tablist" aria-label={tr('가사 언어')}>
-            <button className={baseId === song.id ? 'on' : ''} onClick={() => go(`#/chant/${baseId}`)}>
+            <button className={baseId === song.id ? 'on' : ''} onClick={() => { saveJSON('lyrics-lang', 'ko'); go(`#/chant/${baseId}`) }}>
               한국어
             </button>
-            <button className={jpId === song.id ? 'on' : ''} onClick={() => go(`#/chant/${jpId}`)}>
+            <button className={jpId === song.id ? 'on' : ''} onClick={() => { saveJSON('lyrics-lang', 'ja'); go(`#/chant/${jpId}`) }}>
               日本語
             </button>
           </div>

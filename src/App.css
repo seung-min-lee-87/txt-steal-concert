@@ -600,3 +600,11 @@ select.lang-toggle option { color: #111; background: #fff; }
 /* 영어·일본어 모드: 한글 곡 제목을 작게 같이 */
 .title-ko { display: block; margin-top: 2px; font-size: .62em; font-weight: 500; opacity: .6; letter-spacing: 0; line-height: 1.35; }
 .song-title .title-ko, .song-row .title-ko { font-size: .8em; }
+
+/* 세트리스트 아이콘 설명 접기 */
+.legend-toggle { margin: 4px 0 14px; }
+.legend-toggle > summary { display: inline-block; cursor: pointer; list-style: none; padding: 5px 12px; border: 1px solid rgba(242,238,226,.3); border-radius: 999px; font-size: 13px; opacity: .85; }
+.legend-toggle > summary::-webkit-details-marker { display: none; }
+.legend-toggle[open] > summary { margin-bottom: 8px; }
+/* 다른 도시 더 보기 */
+.more-areas { margin: 10px 0 4px; font-size: 13px; padding: 6px 14px; }
