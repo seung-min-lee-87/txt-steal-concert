@@ -146,6 +146,7 @@ const EN = {
   '출처: {src} · 앙코르는 공연 날마다 달라요. 틀린 부분이 있으면 알려주세요.': 'Source: {src} · Encores change by date. Let us know if anything is wrong.',
   'setlist.fm·공연 후기 기사': 'setlist.fm · concert reviews',
   '사용자 정리 셋리스트 (2026.11.13–15 서울 공연)': 'Fan-compiled setlist (Seoul, Nov 13–15, 2026)',
+  '사용자 정리 셋리스트 (2026.12.20 후쿠오카 2일차)': 'Fan-compiled setlist (Fukuoka Day 2, Dec 20, 2026)',
 
   // 아이콘 설명·뱃지
   타이틀곡: 'Title track',

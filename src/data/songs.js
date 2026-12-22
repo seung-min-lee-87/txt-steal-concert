@@ -91,6 +91,7 @@ export const SONGS = [
   { id: 'ring', title: 'Ring', jp: true },
   { id: 'hydrangea-love', title: 'Hydrangea Love', jp: true },
   { id: 'ito', title: 'Ito', jp: true },
+  { id: 'sweet-dreams', title: 'Sweet Dreams' },
 
   // 범규 솔로 (2026 MOA CON에서 부름)
   { id: 'panic', title: 'Panic', solo: '범규', soloAlbum: true, album: "BEOMGYU's Mixtape: Panic (2025)", title_: true },

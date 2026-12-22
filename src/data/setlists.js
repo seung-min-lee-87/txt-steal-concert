@@ -64,6 +64,37 @@ export const TOURS = [
 
 export const SETLISTS = [
   {
+    id: 'fukuoka-2026-steal-the-wind',
+    tourKey: 'steal-the-wind',
+    city: '후쿠오카',
+    region: 'JP',
+    label: '2026 STEAL THE WIND 후쿠오카 (12/20)',
+    tour: 'TOMORROW X TOGETHER WORLD TOUR <STEAL THE WIND> IN JAPAN',
+    date: '2026-12-20',
+    venue: 'MIZUHO PayPay Dome FUKUOKA',
+    source: '사용자 정리 셋리스트 (2026.12.20 후쿠오카 2일차)',
+    groups: [
+      {
+        name: '본 공연',
+        items: [
+          s('storm-is'), s('take-me-to-nirvana'), s('setsuna-hanabi'),
+          s('bed-of-thorns'), s('the-next-after-next'), s('just-one-more-day'),
+          s('hate-it-or-love-it'), s('tinnitus'), by('the-killa', '연준, 수빈'), by('quarter-life', '범규, 태현, 휴닝카이'),
+          s('thursdays-child'), by('sweetest-escape', '연준, 태현, 휴닝카이'), by('touch-the-sky', '수빈, 범규'), s('so-what'), s('higher-love'),
+          s('yj-ice-cream'), s('yj-fxxking-star'),
+          s('beautiful-strangers', true), s('deja-vu', true), s('sugar-rush-ride', true), s('good-boy-gone-bad', true),
+          s('0x1-lovesong', true), s('run-away', true),
+        ],
+      },
+      {
+        name: '앵콜',
+        items: [
+          s('crown', true), s('angel-bite'), s('loser-lover'), s('kitto-zutto'), s('no-rules'), s('moa-diary', true), s('ito'), s('sweet-dreams'),
+        ],
+      },
+    ],
+  },
+  {
     id: 'seoul-2026-steal-the-wind',
     tourKey: 'steal-the-wind',
     city: '서울',
