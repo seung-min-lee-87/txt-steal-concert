@@ -30,8 +30,9 @@ export default function SetlistPage({ go, hasCheer }) {
   const [filter, setFilter] = useState('all')
   const [zoom, setZoom] = useState(null)
 
-  // 한 투어 안에서는 날짜순 (보통 서울 → 일본)
-  const shows = SETLISTS.filter((s) => s.tourKey === tab).sort((a, b) => a.date.localeCompare(b.date))
+  // 진행 중인 투어(STEAL THE WIND)는 최근 공연부터, 지난 투어는 날짜순 (보통 서울 → 일본)
+  const latestFirst = tab === 'steal-the-wind'
+  const shows = SETLISTS.filter((s) => s.tourKey === tab).sort((a, b) => (latestFirst ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)))
   const current = shows.find((s) => s.id === showId) || shows[0]
   const tour = TOURS.find((t) => t.key === tab)
 
