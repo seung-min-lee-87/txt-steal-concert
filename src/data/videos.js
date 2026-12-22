@@ -68,7 +68,7 @@ export const VIDEOS = {
   'crown-jp': { id: 'o-Ong-FkjLU', kind: '공식 음원', dur: 231 }, // CROWN (Japanese Version)
   'run-away-jp': { id: '2u8ExBR-RbQ', kind: 'MV', dur: 220 }, // '9と4分の3番線で君を待つ (Run Away) [Japanese Ver.]' Official MV
   'angel-or-devil-jp': { id: 'XTUdPchmDgk', kind: '공식 음원', dur: 233 }, // Angel Or Devil (Japanese Version)
-  'drama-jp': { id: 'CRZJ5ZTR56s', kind: '공식 음원', dur: 210, mv: 'UUOGVgComrU' }, // Drama (Japanese Version) / 'Drama [Japanese Ver.]' Official MV
+  'drama-jp': { id: 'UUOGVgComrU', kind: 'MV', dur: 248 }, // 'Drama [Japanese Ver.]' Official MV (공식 음원 CRZJ5ZTR56s는 사이트에서 재생 안 돼서 뺌)
   'cant-you-see-me-jp': { id: 'DPx-mgy0Pi8', kind: '공식 음원', dur: 202 }, // Can't You See Me? (Japanese Version)
   'blue-hour-jp': { id: 'unEThravOoE', kind: '퍼포먼스 영상', dur: 212, mv: 'RuGE7rhuT14' }, // '5時53分の空で見つけた君と僕 [Japanese Ver.]' @ PLAYLIST / Official MV
   '0x1-lovesong-jp': { id: 'zXnrMqGDLKg', kind: '공식 음원', dur: 206, mv: 'EieUsaKgbsU' }, // 0X1=LOVESONG (Japanese Version) / Official MV
