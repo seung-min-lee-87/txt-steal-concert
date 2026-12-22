@@ -3,7 +3,7 @@
 // "내보내기"로 만든 파일을 GitHub의 src/data/sync/곡id.json 에 올리면 모든 방문자의 기본값이 된다.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SONG_MAP } from '../data/songs'
-import { CHANT_ORDER, DEFAULT_CHEERS, PUBLISHED_SYNC, pickAnchor, videoOffset } from '../data/cheers'
+import { CHANT_ORDER, JP_VERSIONS, DEFAULT_CHEERS, PUBLISHED_SYNC, pickAnchor, videoOffset } from '../data/cheers'
 import { useSongPlayer } from '../lib/PlayerContext'
 import { videoOptions } from '../lib/videoOptions'
 import { activeIndex, formatTime } from '../lib/cues'
@@ -16,8 +16,11 @@ const REPO = 'https://github.com/seung-min-lee-87/txt-steal-concert'
 const RATES = [1, 0.75, 0.5]
 const r2 = (n) => Math.round(n * 100) / 100
 
+// 일본어 버전도 싱크 페이지에서 고를 수 있게: 원곡 바로 다음에 끼워 넣는다
+const ALL_IDS = CHANT_ORDER.flatMap((x) => (JP_VERSIONS[x] ? [x, JP_VERSIONS[x]] : [x]))
+
 export default function SyncStudio({ songId, go }) {
-  const id = SONG_MAP[songId] && CHANT_ORDER.includes(songId) ? songId : CHANT_ORDER[0]
+  const id = SONG_MAP[songId] && ALL_IDS.includes(songId) ? songId : CHANT_ORDER[0]
   return <Studio key={id} song={SONG_MAP[id]} go={go} />
 }
 
@@ -125,7 +128,7 @@ function Studio({ song, go }) {
       <p className="kicker">Sync Studio · 테스트 페이지</p>
       <h1 className="page-title">🔧 싱크 맞추기</h1>
       <select className="studio-select" value={song.id} onChange={(e) => go(`#/sync/${e.target.value}`)}>
-        {CHANT_ORDER.map((sid) => (
+        {ALL_IDS.map((sid) => (
           <option key={sid} value={sid}>
             {PUBLISHED_SYNC[sid] ? '✅ ' : ''}
             {SONG_MAP[sid]?.title}
@@ -145,6 +148,8 @@ function Studio({ song, go }) {
           ))}
         </div>
       )}
+      <div className="studio-grid">
+      <div className="studio-side">
       <div className="studio-video">
         <VideoSlot sp={sp} source={source} />
       </div>
@@ -192,6 +197,43 @@ function Studio({ song, go }) {
           setCalibrating={setCalibrating}
         />
       )}
+      <div className="card studio-export">
+        <h3>내보내기</h3>
+        <p className="hint small">
+          이 기기에서 바꾼 곳: {edited}개 {published ? '· ✅ 공개 싱크 파일 있음' : '· 아직 공개 싱크 파일 없음'}
+        </p>
+        <textarea readOnly value={exported} rows={4} onFocus={(e) => e.target.select()} />
+        <div className="studio-export-btns">
+          <button className="btn small" onClick={copy}>
+            {copied ? '✔ 복사됨' : '📋 복사'}
+          </button>
+          <a className="btn small primary" href={githubUrl} target="_blank" rel="noreferrer">
+            {published ? 'GitHub 파일 열기 ↗' : 'GitHub에 새 파일로 올리기 ↗'}
+          </a>
+          <button
+            className="btn small ghost"
+            onClick={() => window.confirm('이 기기의 초안을 지우고 공개본으로 되돌릴까요?') && setDraft({ times: {}, offsets: {} })}
+          >
+            초안 지우기
+          </button>
+        </div>
+        <p className="hint small">
+          {published
+            ? 'GitHub 파일을 열고 ✏️ → 내용 전부 지우고 붙여넣기 → Commit changes'
+            : '열린 GitHub 화면에서 바로 Commit changes만 누르면 돼요.'}
+        </p>
+        {!published && (
+          // 화면이 예전 버전이라 방금 올린 파일을 모를 때: "같은 이름 파일이 있다" 오류가 나면 이쪽으로
+          <p className="hint small">
+            「A file with the same name already exists」 오류가 나면 이미 올린 파일이 있는 거예요 →{' '}
+            <a href={`${REPO}/edit/main/src/data/sync/${song.id}.json`} target="_blank" rel="noreferrer">
+              기존 파일 열기 ↗
+            </a>{' '}
+            에서 내용 전부 지우고 붙여넣기
+          </p>
+        )}
+      </div>
+      </div>
 
       <ol className="studio-lines" ref={listRef}>
         {cues.map((c, i) => (
@@ -232,41 +274,6 @@ function Studio({ song, go }) {
         ))}
       </ol>
 
-      <div className="card studio-export">
-        <h3>내보내기</h3>
-        <p className="hint small">
-          이 기기에서 바꾼 곳: {edited}개 {published ? '· ✅ 공개 싱크 파일 있음' : '· 아직 공개 싱크 파일 없음'}
-        </p>
-        <textarea readOnly value={exported} rows={4} onFocus={(e) => e.target.select()} />
-        <div className="studio-export-btns">
-          <button className="btn small" onClick={copy}>
-            {copied ? '✔ 복사됨' : '📋 복사'}
-          </button>
-          <a className="btn small primary" href={githubUrl} target="_blank" rel="noreferrer">
-            {published ? 'GitHub 파일 열기 ↗' : 'GitHub에 새 파일로 올리기 ↗'}
-          </a>
-          <button
-            className="btn small ghost"
-            onClick={() => window.confirm('이 기기의 초안을 지우고 공개본으로 되돌릴까요?') && setDraft({ times: {}, offsets: {} })}
-          >
-            초안 지우기
-          </button>
-        </div>
-        <p className="hint small">
-          {published
-            ? 'GitHub 파일을 열고 ✏️ → 내용 전부 지우고 붙여넣기 → Commit changes'
-            : '열린 GitHub 화면에서 바로 Commit changes만 누르면 돼요.'}
-        </p>
-        {!published && (
-          // 화면이 예전 버전이라 방금 올린 파일을 모를 때: "같은 이름 파일이 있다" 오류가 나면 이쪽으로
-          <p className="hint small">
-            「A file with the same name already exists」 오류가 나면 이미 올린 파일이 있는 거예요 →{' '}
-            <a href={`${REPO}/edit/main/src/data/sync/${song.id}.json`} target="_blank" rel="noreferrer">
-              기존 파일 열기 ↗
-            </a>{' '}
-            에서 내용 전부 지우고 붙여넣기
-          </p>
-        )}
       </div>
 
       {player.ready && (

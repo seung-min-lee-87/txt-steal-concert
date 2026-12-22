@@ -622,3 +622,14 @@ select.lang-toggle option { color: #111; background: #fff; }
 .calib-more { float: right; font-size: 12px; opacity: .7; }
 .calib-more::after { content: ' ▾'; }
 .calib.ok[open] .calib-more::after { content: ' ▴'; }
+
+/* 싱크 맞추기: 넓은 화면은 왼쪽 영상·도구, 오른쪽 가사. 휴대폰은 영상 → 가사 → 내보내기 순 */
+.studio-grid { display: flex; flex-direction: column; }
+.studio-side { display: contents; }
+.studio-grid .studio-lines { order: 1; }
+.studio-grid .studio-export { order: 2; }
+@media (min-width: 900px) {
+  .studio-grid { display: grid; grid-template-columns: minmax(360px, 460px) 1fr; column-gap: 28px; align-items: start; }
+  .studio-side { display: block; position: sticky; top: 76px; max-height: calc(100vh - 90px); overflow-y: auto; scrollbar-width: thin; padding-bottom: 80px; }
+  .studio-grid .studio-lines { margin-top: 0; padding-bottom: 90px; }
+}
