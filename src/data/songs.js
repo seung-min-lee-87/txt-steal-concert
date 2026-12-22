@@ -123,6 +123,13 @@ export const SONGS = [
   { id: 'touch-the-sky', title: 'TOUCH THE SKY', album: 'PERFECT STORM' },
   { id: 'higher-love', title: 'HIGHER LOVE', album: 'PERFECT STORM' },
   { id: 'angel-bite', title: 'Angel Bite', album: 'PERFECT STORM' },
+  // 일본어 버전 응원법 (응원법 화면의 한국어/日本語 전환용, 곡 목록에는 안 나옴)
+  { id: 'run-away-jp', title: '9と4分の3番線で君を待つ (Run Away) [Japanese Ver.]', short: 'Run Away [Japanese Ver.]', album: '꿈의 장: MAGIC', jp: true, jpOf: 'run-away' },
+  { id: 'angel-or-devil-jp', title: 'Angel Or Devil [Japanese Ver.]', album: '꿈의 장: MAGIC', jp: true, jpOf: 'angel-or-devil' },
+  { id: 'drama-jp', title: 'Drama [Japanese Ver.]', album: '꿈의 장: ETERNITY', jp: true, jpOf: 'drama' },
+  { id: 'cant-you-see-me-jp', title: "Can't You See Me? [Japanese Ver.]", album: '꿈의 장: ETERNITY', jp: true, jpOf: 'cant-you-see-me' },
+  { id: 'blue-hour-jp', title: '5時53分の空で見つけた君と僕 [Japanese Ver.]', short: 'Blue Hour [Japanese Ver.]', album: 'minisode1 : Blue Hour', jp: true, jpOf: 'blue-hour' },
+  { id: '0x1-lovesong-jp', title: '0X1=LOVESONG (I Know I Love You) feat. 幾田りら [Japanese Ver.]', short: '0X1=LOVESONG [Japanese Ver.]', album: '혼돈의 장: FREEZE', jp: true, jpOf: '0x1-lovesong' },
 ]
 
 export const SONG_MAP = Object.fromEntries(SONGS.map((s) => [s.id, s]))

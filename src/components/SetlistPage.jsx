@@ -5,7 +5,7 @@ import Badges, { Legend } from './Badges'
 import AlbumChip from './AlbumChip'
 import { ALBUM_COLORS } from '../data/albums'
 import { tr, trData } from '../lib/i18n'
-import { CHANT_ORDER } from '../data/cheers'
+import { CHANT_ORDER, JP_VERSIONS } from '../data/cheers'
 import { FEATURES } from '../config'
 
 // 응원법이 있으면 응원법 화면, 없으면 연습 화면 (연습 모드를 숨겼으면 누를 수 없음)
@@ -143,7 +143,7 @@ export default function SetlistPage({ go, hasCheer }) {
             ))}
           </div>
           <ul className="song-list">
-            {SONGS.filter((s) => {
+            {SONGS.filter((s) => !s.jpOf).filter((s) => {
               if (filter === 'title') return s.title_
               if (filter === 'new') return s.isNew
               if (filter === 'perfect-storm') return s.album === 'PERFECT STORM'
@@ -165,7 +165,8 @@ export default function SetlistPage({ go, hasCheer }) {
 }
 
 function SongRow({ song, go, num, jpVer, by, day, hasCheer, full = false }) {
-  const link = songLink(song.id)
+  // 일본어 버전으로 부른 곡은 일본어 응원법이 있으면 그쪽으로 연결
+  const link = (jpVer && JP_VERSIONS[song.id] && `#/chant/${JP_VERSIONS[song.id]}`) || songLink(song.id)
   const Row = link ? 'button' : 'div'
   return (
     <Row

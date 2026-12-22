@@ -41,8 +41,8 @@ export default function PracticePage({ songId, go, hasCheer, onSaved }) {
 }
 
 function SongPicker({ go, hasCheer, onSaved }) {
-  const ready = SONGS.filter((s) => hasCheer(s.id))
-  const rest = SONGS.filter((s) => !hasCheer(s.id))
+  const ready = SONGS.filter((s) => !s.jpOf && hasCheer(s.id))
+  const rest = SONGS.filter((s) => !s.jpOf && !hasCheer(s.id))
   const order = (s) => (s.isNew ? 0 : APPEARANCES[s.id] ? 1 : 2)
   rest.sort((a, b) => order(a) - order(b))
   return (

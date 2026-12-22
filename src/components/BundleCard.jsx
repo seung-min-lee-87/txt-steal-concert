@@ -48,7 +48,7 @@ export default function BundleCard({ onSaved }) {
 
   function exportAll() {
     const songs = {}
-    for (const s of SONGS) {
+    for (const s of SONGS.filter((x) => !x.jpOf)) {
       const v = loadJSON('song:' + s.id, null)
       if (v?.cues?.length || v?.offsets) songs[s.id] = { cues: v.cues || [], youtube: v.youtube || '', offset: v.offset || 0, offsets: v.offsets || {} }
     }

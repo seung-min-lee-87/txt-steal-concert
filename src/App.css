@@ -593,3 +593,4 @@ code { background: var(--card-strong); padding: 0 4px; border-radius: 4px; }
 .lang-toggle:hover { background: var(--ivory); color: var(--forest); }
 .rom { display: block; margin-top: 2px; font-size: .78em; font-weight: 600; color: var(--sky); opacity: .85; letter-spacing: .01em; }
 .day-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--sky); color: #08240f; font-size: 11px; font-weight: 700; vertical-align: 2px; }
+.lang-seg { display: grid; grid-template-columns: 1fr 1fr; max-width: 240px; margin: 10px 0 4px; }

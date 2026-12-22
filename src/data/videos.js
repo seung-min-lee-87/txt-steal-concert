@@ -59,6 +59,13 @@ export const VIDEOS = {
   'yj-ice-cream': { id: 'Cu1JJrvKkv4', kind: '퍼포먼스 영상', dur: 133, mv: 'ihvuwqlGHXs' }, // 'Ice Cream' Performance Video
   'yj-fxxking-star': { id: 'wNBzt5O1iyw', kind: 'MV', dur: 184 }, // YEONJUN (연준) 'Fxxking Star' Official MV
   'geunari-omyeon': { id: 'FtEgUrOTkXM', kind: 'MV', dur: 246 }, // [언젠가는 슬기로울 전공의생활 OST Part 9] 투모로우바이투게더 - 그날이 오면 MV
+  // 일본어 버전 (공식 음원 또는 MV)
+  'run-away-jp': { id: '2u8ExBR-RbQ', kind: 'MV', dur: 220 }, // '9と4分の3番線で君を待つ (Run Away) [Japanese Ver.]' Official MV
+  'angel-or-devil-jp': { id: 'XTUdPchmDgk', kind: '공식 음원', dur: 233 }, // Angel Or Devil (Japanese Version)
+  'drama-jp': { id: 'CRZJ5ZTR56s', kind: '공식 음원', dur: 210, mv: 'UUOGVgComrU' }, // Drama (Japanese Version) / 'Drama [Japanese Ver.]' Official MV
+  'cant-you-see-me-jp': { id: 'DPx-mgy0Pi8', kind: '공식 음원', dur: 202 }, // Can't You See Me? (Japanese Version)
+  'blue-hour-jp': { id: 'unEThravOoE', kind: '퍼포먼스 영상', dur: 212, mv: 'RuGE7rhuT14' }, // '5時53分の空で見つけた君と僕 [Japanese Ver.]' @ PLAYLIST / Official MV
+  '0x1-lovesong-jp': { id: 'zXnrMqGDLKg', kind: '공식 음원', dur: 206, mv: 'EieUsaKgbsU' }, // 0X1=LOVESONG (Japanese Version) / Official MV
   'angel-bite': { id: 'XMS_hj2Q7CM', kind: '안무 연습 영상', dur: 153, mv: 'M9G4guYg-i8' }, // ‘Angel Bite’ Dance Practice
   'setsuna-hanabi': { id: 'ZwjVeGh14ys', kind: '안무 연습 영상', dur: 178, mv: 'Tg076GY2a-Q' }, // ‘セツナハナビ (Setsuna Hanabi)’ Dance Practice (Fix ver.)
 }

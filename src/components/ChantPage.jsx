@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { SONG_MAP } from '../data/songs'
 import { APPEARANCES } from '../data/setlists'
-import { CHANT_ORDER, CHANT_SOURCE, PUBLISHED_SYNC, TIMING_SOURCE, chantMeta, pickAnchor, videoOffset } from '../data/cheers'
+import { CHANT_ORDER, JP_BASE, JP_VERSIONS, CHANT_SOURCE, PUBLISHED_SYNC, TIMING_SOURCE, chantMeta, pickAnchor, videoOffset } from '../data/cheers'
 import { VIDEOS } from '../data/videos'
 import { parseYouTubeId } from '../lib/usePlayer'
 import { useSongPlayer } from '../lib/PlayerContext'
@@ -45,7 +45,7 @@ export default function ChantPage({ songId, go }) {
 function resolveChantId(raw) {
   if (!raw) return null
   const q = decodeURIComponent(raw).toLowerCase().trim()
-  if (CHANT_ORDER.includes(q)) return q
+  if (CHANT_ORDER.includes(q) || JP_BASE[q]) return q
   // 앞부분이 같은 곡 (sugar-rush → sugar-rush-ride, sugar-rush-ridez → sugar-rush-ride)
   const prefix = CHANT_ORDER.filter((cid) => q.length >= 4 && (cid.startsWith(q) || q.startsWith(cid)))
   if (prefix.length === 1) return prefix[0]
@@ -144,7 +144,10 @@ function ChantList({ go }) {
                     onClick={() => go(`#/chant/${song.id}`)}
                   >
                     <span className="song-main">
-                      <span className="song-title">{song.title}</span>
+                      <span className="song-title">
+                        {song.title}
+                        {JP_VERSIONS[song.id] && <span className="day-tag">日本語</span>}
+                      </span>
                       <span className="chant-meta">
                         <Badges song={song} compact />
                         <span>{tr('📣 {n}곳', { n: fanLines })}</span>
@@ -223,7 +226,10 @@ function ChantDetail({ song, go }) {
     setCalibrating(false)
   }
 
-  const idx = CHANT_ORDER.indexOf(song.id)
+  // 일본어 버전이 있는 곡: 한국어 / 日本語 전환
+  const baseId = JP_BASE[song.id] || song.id
+  const jpId = JP_VERSIONS[baseId]
+  const idx = CHANT_ORDER.indexOf(baseId)
   const prev = SONG_MAP[CHANT_ORDER[idx - 1]]
   const next = SONG_MAP[CHANT_ORDER[idx + 1]]
 
@@ -252,7 +258,17 @@ function ChantDetail({ song, go }) {
         <p className="chant-album">
           <AlbumChip album={song.album} />
         </p>
-        <Badges song={song} />
+        <Badges song={SONG_MAP[baseId] || song} jpVer={!!JP_BASE[song.id]} />
+        {jpId && (
+          <div className="seg lang-seg" role="tablist" aria-label={tr('가사 언어')}>
+            <button className={baseId === song.id ? 'on' : ''} onClick={() => go(`#/chant/${baseId}`)}>
+              한국어
+            </button>
+            <button className={jpId === song.id ? 'on' : ''} onClick={() => go(`#/chant/${jpId}`)}>
+              日本語
+            </button>
+          </div>
+        )}
 
         <div className="chant-player">
           {options.length > 1 && (

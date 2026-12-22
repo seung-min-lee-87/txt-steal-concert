@@ -15,6 +15,9 @@ export const PUBLISHED_SYNC = Object.fromEntries(
 export const CHANT_SOURCE = CHANTS.source
 export const TIMING_SOURCE = CHANTS.timingSource
 export const CHANT_ORDER = CHANTS.order
+// 일본어 버전 응원법: 원곡 id → 일본어 버전 id (목록에는 따로 안 나오고 원곡 화면에서 전환)
+export const JP_VERSIONS = CHANTS.jpVersions || {}
+export const JP_BASE = Object.fromEntries(Object.entries(JP_VERSIONS).map(([k, v]) => [v, k]))
 
 // 영상 길이와 음원 길이 차이로 시작 위치를 추정한다.
 // - 3초 이내: 같은 음원으로 보고 그대로(확실)
