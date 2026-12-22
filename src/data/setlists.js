@@ -109,6 +109,7 @@ export const SETLISTS = [
     date: '2026-11-13',
     venue: 'KSPO DOME',
     source: '사용자 정리 셋리스트 (2026.11.13–15 서울 공연)',
+    notes: ['앵콜에서 날짜가 붙은 곡은 그날만 불렀어요. 날짜가 없는 곡은 3일 모두 불렀어요.'],
     groups: [
       {
         name: '본 공연',
@@ -123,7 +124,17 @@ export const SETLISTS = [
           s('run-away'),
         ],
       },
-      { name: '앵콜', items: list('crown') },
+      {
+        name: '앵콜',
+        items: [
+          s('angel-bite'), s('crown'),
+          day('cat-dog', '11/13·11/15'), day('no-rules', '11/13'), day('ggum', '11/13'),
+          day('magic', '11/14'), day('see-you-there-tomorrow', '11/14'),
+          day('kitto-zutto', '11/15'),
+          s('loser-lover'),
+          day('blue-spring', '11/15'), day('moa-diary', '11/14·11/15'),
+        ],
+      },
     ],
   },
   {

@@ -167,6 +167,7 @@ const EN = {
   'TXT 일본 공식 사이트 응원방법 (캡처 제공) · 가사·시간: lrclib.net': 'TXT Japan official site fanchant guide · lyrics & timing: lrclib.net',
   'TXT 일본 공식 사이트 응원방법 (txt-official.jp)': 'TXT Japan official site fanchant guide (txt-official.jp)',
   '사용자 정리 셋리스트 (2026.12.19–20 후쿠오카 2회)': 'Fan-compiled setlist (Fukuoka, Dec 19–20, 2026)',
+  '앵콜에서 날짜가 붙은 곡은 그날만 불렀어요. 날짜가 없는 곡은 3일 모두 불렀어요.': 'In the encore, songs with a date were performed only that day. Songs without a date were performed on all three days.',
   '앵콜에서 날짜가 붙은 곡은 그날만 불렀어요. 날짜가 없는 곡은 이틀 모두 불렀어요.': 'In the encore, songs with a date were performed only that day. Songs without a date were performed on both days.',
 
   // 아이콘 설명·뱃지
