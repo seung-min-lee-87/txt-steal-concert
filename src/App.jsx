@@ -46,7 +46,8 @@ export default function App() {
     window.location.hash = hash
   }, [])
 
-  const hasCheer = (id) => loadSongState(id).cues.length > 0
+  // 응원(팬 파트)이 한 줄이라도 있어야 '응원법 있음' (가사만 있는 곡은 제외)
+  const hasCheer = (id) => loadSongState(id).cues.some((c) => c.fan || /\{/.test(c.text))
   const onSaved = useCallback(() => setVersion((v) => v + 1), [])
 
   return (

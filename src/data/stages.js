@@ -9,6 +9,10 @@ import { isKo, tr } from '../lib/i18n'
 export const STAGES = {
   'setsuna-hanabi': [{ id: 'Pdjff9L2ZUQ', show: 'Premium Release Show', label: '📣 Premium Release Show', note: '🎤 일본 싱글 발매 기념 「Premium Release Show」 무대예요.' }],
   'moa-diary-jp': [{ id: 'J5UOPM3f8NA', show: 'TOKYO DOME', label: '📣 도쿄돔 콘서트', note: '🎤 도쿄돔 콘서트 영상이에요. 팬들 응원 소리를 들으며 따라 해 보세요.' }],
+  'storm-is': [{ id: 'o_XhiGVmLjQ', show: '컴백쇼', date: '2026-11-16' }, { id: 'kDfawzbkJQQ', show: '컴백쇼', label: '📺 컴백쇼 MPD직캠', note: '📺 Mnet 컴백 쇼케이스 그룹 직캠(MPD직캠)이에요.' }],
+  'hate-it-or-love-it': [{ id: 'AdgAMjXvJSI', show: '컴백쇼', date: '2026-11-16' }],
+  'sweetest-escape': [{ id: 'H-Ofh_t52JA', show: '컴백쇼', date: '2026-11-16' }],
+  'touch-the-sky': [{ id: 'gYZG9gr-aC8', show: '컴백쇼', date: '2026-11-16' }],
   'angel-bite': [{ id: 'WdfGrwyNtCY', show: '인기가요', date: '2026-11-29' }],
   'magic': [{ id: 'UdtLBpFJE5c', show: '엠카운트다운', date: '2021-06-17' }],
   'no-rules': [

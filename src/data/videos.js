@@ -72,6 +72,11 @@ export const VIDEOS = {
   'cant-you-see-me-jp': { id: 'DPx-mgy0Pi8', kind: '공식 음원', dur: 202 }, // Can't You See Me? (Japanese Version)
   'blue-hour-jp': { id: 'unEThravOoE', kind: '퍼포먼스 영상', dur: 212, mv: 'RuGE7rhuT14' }, // '5時53分の空で見つけた君と僕 [Japanese Ver.]' @ PLAYLIST / Official MV
   '0x1-lovesong-jp': { id: 'zXnrMqGDLKg', kind: '공식 음원', dur: 206, mv: 'EieUsaKgbsU' }, // 0X1=LOVESONG (Japanese Version) / Official MV
+  'storm-is': { id: 'gledHxEf--E', kind: '공식 음원', dur: 196 }, // Storm is... (official audio)
+  'hate-it-or-love-it': { id: 'jLeprQUimvU', kind: '공식 음원', dur: 165 }, // Hate It or Love It (official audio)
+  'sweetest-escape': { id: 'I0AMsYdb4lI', kind: '공식 음원', dur: 137 }, // Sweetest Escape (official audio)
+  'touch-the-sky': { id: '439Kiybpw7Q', kind: '공식 음원', dur: 147 }, // Touch the Sky (official audio)
+  'higher-love': { id: '4FSvEWTOYGY', kind: '공식 음원', dur: 197 }, // Higher Love (official audio)
   'angel-bite': { id: 'XMS_hj2Q7CM', kind: '안무 연습 영상', dur: 153, mv: 'M9G4guYg-i8' }, // ‘Angel Bite’ Dance Practice
   'setsuna-hanabi': { id: 'ZwjVeGh14ys', kind: '안무 연습 영상', dur: 178, mv: 'Tg076GY2a-Q' }, // ‘セツナハナビ (Setsuna Hanabi)’ Dance Practice (Fix ver.)
 }

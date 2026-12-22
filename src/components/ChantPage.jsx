@@ -4,6 +4,7 @@ import { songTitle } from '../lib/titles'
 import { SONG_MAP } from '../data/songs'
 import { APPEARANCES } from '../data/setlists'
 import { CHANT_ORDER, JP_BASE, JP_VERSIONS, CHANT_SOURCE, PUBLISHED_SYNC, TIMING_SOURCE, chantMeta, pickAnchor, videoOffset } from '../data/cheers'
+import CHANTS from '../data/chants.json'
 import { VIDEOS } from '../data/videos'
 import { parseYouTubeId } from '../lib/usePlayer'
 import { useSongPlayer } from '../lib/PlayerContext'
@@ -108,7 +109,7 @@ function ChantList({ go }) {
       <p className="kicker">Fanchant Guide</p>
       <h1 className="page-title">{tr('응원법')}</h1>
       <p className="hint">
-        {tr('공식 응원법 {n}곡. 곡을 누르면 공식 영상과 함께 응원법을 보면서 따라 할 수 있습니다.', { n: CHANT_ORDER.length })}
+        {tr('공식 응원법 {n}곡. 곡을 누르면 공식 영상과 함께 응원법을 보면서 따라 할 수 있습니다.', { n: CHANT_ORDER.filter((id) => (CHANTS.songs[id]?.cues || []).some((c) => c.fan || /\{/.test(c.text))).length })}
       </p>
       <div className="chant-tools">
         <input
@@ -152,7 +153,7 @@ function ChantList({ go }) {
                       </span>
                       <span className="chant-meta">
                         <Badges song={song} compact />
-                        <span>{tr('📣 {n}곳', { n: fanLines })}</span>
+                        <span>{fanLines ? tr('📣 {n}곳', { n: fanLines }) : tr('📝 가사만')}</span>
                         {VIDEOS[song.id] && (VIDEOS[song.id].order || ['main']).includes('main') && <span>▶ {tr(VIDEOS[song.id].kind)}</span>}
                         {stagesOf(song.id).length > 0 && <span>{tr('📺 음방 응원')}</span>}
                         {isSynced(song.id) && <span className="synced">{tr('⏱ 싱크 완료')}</span>}
