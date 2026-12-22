@@ -17,8 +17,8 @@ import { loadSongState } from './PracticePage'
 import { stagesOf } from '../data/stages'
 import { videoOptions } from '../lib/videoOptions'
 import SyncCalibrator, { calibrate } from './SyncCalibrator'
-import { isEn, tr } from '../lib/i18n'
-import { fanRomaja } from '../lib/romaja'
+import { isEn, isJa, tr } from '../lib/i18n'
+import { fanKana, fanRomaja } from '../lib/romaja'
 
 const FILTERS = [
   { id: 'all', label: '전체' },
@@ -191,8 +191,10 @@ function ChantDetail({ song, go }) {
   // 영어 모드: 응원 부분 아래에 영어 발음(로마자)
   const [showRom, setShowRom] = useState(() => loadJSON('show-rom', true))
   // 일본곡은 가사가 일본어라 로마자는 붙이지 않는다
-  const roms = useMemo(() => (song.jp ? [] : cues.map(fanRomaja)), [cues, song.jp])
-  const hasRom = isEn() && roms.some(Boolean)
+  // 일본어 모드: 응원 부분 아래에 가타카나 읽기
+  const ja = isJa()
+  const roms = useMemo(() => (song.jp ? [] : cues.map(ja ? fanKana : fanRomaja)), [cues, song.jp, ja])
+  const hasRom = (isEn() || ja) && roms.some(Boolean)
   const listRef = useRef(null)
   const t = player.time + offset
   const active = synced && (sure || !calibrating) ? activeIndex(cues, t) : -1
@@ -347,7 +349,7 @@ function ChantDetail({ song, go }) {
               onReset={canReset ? resetToPublished : undefined}
             />
           )}
-          {hasPron && (
+          {hasPron && !ja && (
             <button
               className={'chip follow' + (showPron ? ' on' : '')}
               onClick={() => {
@@ -366,7 +368,7 @@ function ChantDetail({ song, go }) {
                 saveJSON('show-rom', !showRom)
               }}
             >
-              {tr('🔤 영어 발음 {v}', { v: tr(showRom ? '켜짐' : '꺼짐') })}
+              {tr(ja ? '🔤 가타카나 읽기 {v}' : '🔤 영어 발음 {v}', { v: tr(showRom ? '켜짐' : '꺼짐') })}
             </button>
           )}{' '}
           {synced && (
@@ -395,7 +397,7 @@ function ChantDetail({ song, go }) {
                 }}
               >
                 <CueText text={c.text} />
-                {showPron && c.pron && (
+                {showPron && !ja && c.pron && (
                   <span className="pron">
                     <CueText text={c.pron} />
                   </span>

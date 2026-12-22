@@ -3,14 +3,16 @@
 // - trData('2026 MOA CON 서울'): 공연 이름·도시·멤버 이름처럼 데이터에 든 짧은 글자용. 사전에 없으면 낱말(PARTS)을 바꿔 끼운다.
 // 언어 상태는 App이 들고 있다가 setLang으로 바꾸고, App이 다시 그려지면서 모든 화면이 새 언어로 나온다.
 import { loadJSON, saveJSON } from './storage'
+import { JA, PARTS_JA } from './i18n_ja'
 
 let LANG = 'ko'
 
 export function initialLang() {
   const saved = loadJSON('lang', null)
-  if (saved === 'ko' || saved === 'en') return saved
-  // 처음 온 사람: 브라우저 언어가 한국어가 아니면 영어로
-  return (navigator.language || 'ko').toLowerCase().startsWith('ko') ? 'ko' : 'en'
+  if (saved === 'ko' || saved === 'en' || saved === 'ja') return saved
+  // 처음 온 사람: 브라우저 언어가 한국어면 한국어, 일본어면 일본어, 그 밖에는 영어로
+  const nav = (navigator.language || 'ko').toLowerCase()
+  return nav.startsWith('ko') ? 'ko' : nav.startsWith('ja') ? 'ja' : 'en'
 }
 
 export function setCurrentLang(lang) {
@@ -23,6 +25,13 @@ export function saveLang(lang) {
 }
 
 export const isEn = () => LANG === 'en'
+export const isJa = () => LANG === 'ja'
+export const isKo = () => LANG === 'ko'
+export const LANGS = [
+  { id: 'ko', label: '한국어' },
+  { id: 'en', label: 'EN' },
+  { id: 'ja', label: '日本語' },
+]
 
 function fill(s, vars) {
   if (!vars) return s
@@ -30,13 +39,16 @@ function fill(s, vars) {
 }
 
 export function tr(ko, vars) {
-  return fill(LANG === 'en' ? (EN[ko] ?? ko) : ko, vars)
+  const dict = LANG === 'en' ? EN : LANG === 'ja' ? JA : null
+  // 일본어 사전에 없는 문장은 영어로 (그것도 없으면 한국어)
+  return fill(dict ? (dict[ko] ?? (LANG === 'ja' ? EN[ko] : null) ?? ko) : ko, vars)
 }
 
 export function trData(ko) {
-  if (LANG !== 'en' || !ko) return ko
-  if (EN[ko]) return EN[ko]
-  return PARTS_SORTED.reduce((out, [k, v]) => out.replaceAll(k, v), ko)
+  if (LANG === 'ko' || !ko) return ko
+  const dict = LANG === 'ja' ? JA : EN
+  if (dict[ko]) return dict[ko]
+  return (LANG === 'ja' ? PARTS_JA_SORTED : PARTS_SORTED).reduce((out, [k, v]) => out.replaceAll(k, v), ko)
 }
 
 // 데이터 안의 낱말 (도시·멤버·공연장·묶음 이름)
@@ -83,6 +95,7 @@ const PARTS = {
   솔로: 'solo',
 }
 const PARTS_SORTED = Object.entries(PARTS).sort((a, b) => b[0].length - a[0].length)
+const PARTS_JA_SORTED = Object.entries(PARTS_JA).sort((a, b) => b[0].length - a[0].length)
 
 // 화면 문장 사전 (한국어 → 영어)
 const EN = {
@@ -201,6 +214,7 @@ const EN = {
   '멤버 가사 위로 팬이 대신 외쳐요': 'Fans chant over the members’ line',
   '🇰🇷 한국어 발음 {v}': '🇰🇷 Korean pronunciation {v}',
   '🔤 영어 발음 {v}': '🔤 Romanization {v}',
+  '🔤 가타카나 읽기 {v}': '🔤 Katakana reading {v}',
   켜짐: 'on',
   꺼짐: 'off',
   '자동 따라가기 켜짐': 'Auto-scroll on',

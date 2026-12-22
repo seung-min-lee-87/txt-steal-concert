@@ -46,8 +46,8 @@ function decompose(ch) {
   return { cho: CHO[Math.floor(c / 588)], v: Math.floor((c % 588) / 28), jong: JONG[c % 28] }
 }
 
-// 한 낱말(연속된 한글) 안에서 발음 규칙을 적용하고 로마자로
-function romanizeWord(word) {
+// 한 낱말(연속된 한글) 안에서 발음 규칙을 적용한 글자들 (초성·모음·받침)
+function pronounce(word) {
   const s = [...word].map(decompose)
   for (let i = 0; i < s.length - 1; i++) {
     const a = s[i]
@@ -92,6 +92,11 @@ function romanizeWord(word) {
     // ㄹ + ㄴ → ㄹㄹ
     if (sound === 'ㄹ' && b.cho === 'ㄴ') b.cho = 'ㄹ'
   }
+  return s
+}
+
+function romanizeWord(word) {
+  const s = pronounce(word)
   let out = ''
   s.forEach((x, i) => {
     let onset = ONSET[x.cho]
@@ -137,4 +142,94 @@ export function fanRomaja(cue) {
   const parts = cue.fan ? [clean(cue.text)] : [...cue.text.matchAll(/\{([^}]*)\}/g)].map((m) => m[1].trim())
   const ko = parts.filter(hasHangul)
   return ko.length ? ko.map(romanize).join(' / ') : null
+}
+
+// ── 일본어 모드: 한글 → 가타카나 읽기 (일본 공식 사이트 응원법의 カタカナ 표기처럼) ──
+const KANA_NAMES = [
+  ['투모로우 바이 투게더', 'TOMORROW X TOGETHER'],
+  ['투모로우바이투게더', 'TOMORROW X TOGETHER'],
+  ['바이 투게더', 'X TOGETHER'],
+  ['바이투게더', 'X TOGETHER'],
+  ['투.모.로우', 'TO.MO.RROW'],
+  ['투모로우', 'TOMORROW'],
+  ['투바투', 'TXT'],
+  ['최수빈', 'チェ・スビン'],
+  ['최연준', 'チェ・ヨンジュン'],
+  ['최범규', 'チェ・ボムギュ'],
+  ['강태현', 'カン・テヒョン'],
+  ['휴닝카이', 'ヒュニンカイ'],
+  ['최! 연! 준!', 'チェ！ヨン！ジュン！'],
+  ['수빈', 'スビン'],
+  ['연준', 'ヨンジュン'],
+  ['범규', 'ボムギュ'],
+  ['태현', 'テヒョン'],
+  ['모아', 'MOA'],
+  ['함성', '歓声'],
+]
+// 모음 번호(VOWEL 순서) → 기본 모음 a i u e o, 반모음 y/w
+const KV = [['a'], ['e'], ['a', 'y'], ['e', 'y'], ['o'], ['e'], ['o', 'y'], ['e', 'y'], ['o'], ['a', 'w'], ['e', 'w'], ['e', 'w'], ['o', 'y'], ['u'], ['o', 'w'], ['e', 'w'], ['i', 'w'], ['u', 'y'], ['u'], ['i', 'w'], ['i']]
+const ROW = {
+  '': 'アイウエオ', k: 'カキクケコ', g: 'ガギグゲゴ', s: 'サシスセソ', t: 'タティトゥテト', d: 'ダディドゥデド',
+  n: 'ナニヌネノ', h: 'ハヒフヘホ', b: 'バビブベボ', p: 'パピプペポ', m: 'マミムメモ', r: 'ラリルレロ',
+  j: 'ジャジジュジェジョ', ch: 'チャチチュチェチョ',
+}
+const KIDX = { a: 0, i: 1, u: 2, e: 3, o: 4 }
+function rowKana(row, v) {
+  const r = ROW[row]
+  // 두 글자짜리 줄(ティ, ジャ 등)도 있어 낱자로 나눈다
+  const units = row === 't' ? ['タ', 'ティ', 'トゥ', 'テ', 'ト'] : row === 'd' ? ['ダ', 'ディ', 'ドゥ', 'デ', 'ド']
+    : row === 'j' ? ['ジャ', 'ジ', 'ジュ', 'ジェ', 'ジョ'] : row === 'ch' ? ['チャ', 'チ', 'チュ', 'チェ', 'チョ'] : [...r]
+  return units[KIDX[v]]
+}
+const SMALL = { a: 'ャ', u: 'ュ', o: 'ョ' }
+const SMALLV = { a: 'ァ', i: 'ィ', e: 'ェ', o: 'ォ' }
+function kanaSyllable(row, vi) {
+  const [v, glide] = KV[vi]
+  if (!glide) return rowKana(row, v)
+  if (glide === 'y') {
+    if (row === '') return v === 'e' ? 'イェ' : { a: 'ヤ', u: 'ユ', o: 'ヨ' }[v]
+    if (row === 'j' || row === 'ch') return rowKana(row, v)
+    if (row === 's') return v === 'e' ? 'シェ' : { a: 'シャ', u: 'シュ', o: 'ショ' }[v]
+    if (v === 'e') return rowKana(row, 'e')
+    return rowKana(row === 't' ? 'ch' : row === 'd' ? 'j' : row, 'i').replace(/[ィ]$/, '') + SMALL[v]
+  }
+  // w: 와 → ワ, 과 → グァ, 위 → ウィ
+  if (row === '') return { a: 'ワ', i: 'ウィ', e: 'ウェ', o: 'ウォ' }[v]
+  return rowKana(row, 'u') + SMALLV[v]
+}
+// 첫소리: 낱말 첫 글자의 ㄱㄷㅈ은 맑은 소리(カ・タ・チャ), 가운데는 흐린 소리(ガ・ダ・ジャ)
+const KONSET = { ㄱ: ['k', 'g'], ㄲ: ['k', 'k'], ㅋ: ['k', 'k'], ㄴ: ['n', 'n'], ㄷ: ['t', 'd'], ㄸ: ['t', 't'], ㅌ: ['t', 't'], ㄹ: ['r', 'r'], ㅁ: ['m', 'm'], ㅂ: ['b', 'b'], ㅃ: ['p', 'p'], ㅍ: ['p', 'p'], ㅅ: ['s', 's'], ㅆ: ['s', 's'], ㅇ: ['', ''], ㅈ: ['ch', 'j'], ㅉ: ['ch', 'ch'], ㅊ: ['ch', 'ch'], ㅎ: ['h', 'h'] }
+const KCODA = { ㄱ: 'ク', ㄴ: 'ン', ㄷ: 'ッ', ㄹ: 'ル', ㅁ: 'ム', ㅂ: 'プ', ㅇ: 'ン' }
+
+function kanaWord(word) {
+  const s = pronounce(word)
+  let out = ''
+  s.forEach((x, i) => {
+    // 낱말 첫 글자, 또는 받침 ㄱㄷㅂ 뒤(된소리)는 맑은 소리: 있고 → イッコ
+    const tense = i === 0 || ['ㄱ', 'ㄷ', 'ㅂ'].includes(CODA_SOUND[s[i - 1].jong])
+    const syl = kanaSyllable(KONSET[x.cho][tense ? 0 : 1], x.v)
+    out += syl
+    if (x.jong) out += KCODA[CODA_SOUND[x.jong]] || ''
+  })
+  return out
+}
+
+export function katakana(text) {
+  let t = text
+  for (const [ko, ja] of KANA_NAMES) t = t.replaceAll(ko, `\u0000${ja}\u0001`)
+  return t
+    .split(/(\u0000[^\u0001]*\u0001)/)
+    .map((part) => {
+      if (part.startsWith('\u0000')) return part.slice(1, -1)
+      return part.replace(/[가-힣]+/g, kanaWord)
+    })
+    .join('')
+}
+
+// 응원 부분만 가타카나로 (fanRomaja와 같은 기준). 한글이 없으면 null
+export function fanKana(cue) {
+  const clean = (t) => t.replace(/~[^~]*~/g, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim()
+  const parts = cue.fan ? [clean(cue.text)] : [...cue.text.matchAll(/\{([^}]*)\}/g)].map((m) => m[1].trim())
+  const ko = parts.filter(hasHangul)
+  return ko.length ? ko.map(katakana).join(' / ') : null
 }

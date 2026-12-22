@@ -6,7 +6,7 @@ import SyncStudio from './components/SyncStudio'
 import ChantPage from './components/ChantPage'
 import { PlayerProvider } from './lib/PlayerContext'
 import { FEATURES } from './config'
-import { initialLang, saveLang, setCurrentLang, tr } from './lib/i18n'
+import { LANGS, initialLang, saveLang, setCurrentLang, tr } from './lib/i18n'
 import './App.css'
 
 // 주소 끝(#/tour, #/setlist, #/practice/곡id)으로 화면을 나눈다.
@@ -28,8 +28,7 @@ export default function App() {
   // 한국어/영어: 바꾸면 App이 다시 그려지면서 모든 화면 글자가 바뀐다
   const [lang, setLang] = useState(initialLang)
   setCurrentLang(lang)
-  const toggleLang = () => {
-    const next = lang === 'ko' ? 'en' : 'ko'
+  const changeLang = (next) => {
     saveLang(next)
     setLang(next)
   }
@@ -64,9 +63,11 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <button className="lang-toggle" onClick={toggleLang} aria-label={lang === 'ko' ? 'Switch to English' : '한국어로 보기'}>
-          {lang === 'ko' ? 'EN' : '한국어'}
-        </button>
+        <select className="lang-toggle" value={lang} onChange={(e) => changeLang(e.target.value)} aria-label="Language / 언어 / 言語">
+          {LANGS.map((l) => (
+            <option key={l.id} value={l.id}>{l.label}</option>
+          ))}
+        </select>
       </header>
 
       <main>
