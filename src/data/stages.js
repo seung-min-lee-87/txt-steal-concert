@@ -7,6 +7,9 @@ import { isKo, tr } from '../lib/i18n'
 // first: true 를 붙이면 그 무대 영상이 맨 앞 버튼(처음 열었을 때 나오는 영상)이 된다.
 // 관객이 있던 시기(2019~2020.2, 2022.5~) 방송사 공식 채널 영상만 골랐다.
 export const STAGES = {
+  'crown-jp': [{ id: '_zO6_SSwqhI', show: 'CDTV', label: '📺 CDTV Live! Live!', note: '📺 일본 방송 「CDTV Live! Live!」 무대예요.' }],
+  '0x1-lovesong-jp': [{ id: 'd447B27_Eq4', show: 'CDTV', label: '📺 CDTV Live! Live!', note: '📺 일본 방송 「CDTV Live! Live!」 무대예요.' }],
+  'hitotsu-no-chikai': [{ id: '4hlCXlJUz_k', show: 'ACT : PROMISE IN TOKYO', label: '📣 ACT : PROMISE 도쿄', note: '🎤 ACT : PROMISE 도쿄 콘서트 무대예요. 팬들 응원 소리를 들으며 따라 해 보세요.' }],
   'setsuna-hanabi': [{ id: 'Pdjff9L2ZUQ', show: 'Premium Release Show', label: '📣 Premium Release Show', note: '🎤 일본 싱글 발매 기념 「Premium Release Show」 무대예요.' }],
   'moa-diary-jp': [{ id: 'J5UOPM3f8NA', show: 'TOKYO DOME', label: '📣 도쿄돔 콘서트', note: '🎤 도쿄돔 콘서트 영상이에요. 팬들 응원 소리를 들으며 따라 해 보세요.' }],
   'storm-is': [{ id: 'o_XhiGVmLjQ', show: '컴백쇼', date: '2026-11-16' }, { id: 'kDfawzbkJQQ', show: '컴백쇼', label: '📺 컴백쇼 MPD직캠', note: '📺 Mnet 컴백 쇼케이스 그룹 직캠(MPD직캠)이에요.' }],
