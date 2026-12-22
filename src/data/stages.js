@@ -7,6 +7,7 @@ import { isEn, tr } from '../lib/i18n'
 // first: true 를 붙이면 그 무대 영상이 맨 앞 버튼(처음 열었을 때 나오는 영상)이 된다.
 // 관객이 있던 시기(2019~2020.2, 2022.5~) 방송사 공식 채널 영상만 골랐다.
 export const STAGES = {
+  'angel-bite': [{ id: 'WdfGrwyNtCY', show: '인기가요', date: '2026-11-29' }],
   'magic': [{ id: 'UdtLBpFJE5c', show: '엠카운트다운', date: '2021-06-17' }],
   'no-rules': [
     { id: 'VYpI-_0rteA', show: '엠카운트다운', date: '2021-06-03' },
