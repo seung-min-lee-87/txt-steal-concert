@@ -28,6 +28,7 @@ const FILTERS = [
   { id: 'past', label: '🔁 지난 투어 곡' },
   { id: 'title', label: '👑 타이틀' },
   { id: 'synced', label: '⏱ 싱크 완료' },
+  { id: 'jp', label: '🇯🇵 일본어 곡' },
 ]
 
 function melonUrl(song) {
@@ -94,6 +95,8 @@ function ChantList({ go }) {
       if (filter === 'past' && !APPEARANCES[s.id]) return false
       if (filter === 'title' && !s.title_) return false
       if (filter === 'synced' && !isSynced(s.id)) return false
+      // 일본 오리지널 곡 + 일본어 버전이 있는 곡
+      if (filter === 'jp' && !s.jp && !JP_VERSIONS[s.id]) return false
       if (q && !(s.title + (s.short || '') + songTitle(s).main).toLowerCase().includes(q.toLowerCase())) return false
       return true
     })
