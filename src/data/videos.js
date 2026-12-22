@@ -60,6 +60,11 @@ export const VIDEOS = {
   'yj-fxxking-star': { id: 'wNBzt5O1iyw', kind: 'MV', dur: 184 }, // YEONJUN (연준) 'Fxxking Star' Official MV
   'geunari-omyeon': { id: 'FtEgUrOTkXM', kind: 'MV', dur: 246 }, // [언젠가는 슬기로울 전공의생활 OST Part 9] 투모로우바이투게더 - 그날이 오면 MV
   // 일본어 버전 (공식 음원 또는 MV)
+  'beautiful-strangers-jp': { id: 'TBupJ2-n44s', kind: '공식 음원', dur: 139 }, // Beautiful Strangers (Japanese Ver.)
+  'deja-vu-jp': { id: 'MwzP97jpvgw', kind: '무대 영상', dur: 535 }, // 'Deja Vu+내일에서 기다릴게+Can't Stop' stage @ COUNTDOWN JAPAN 25/26
+  'sugar-rush-ride-jp': { id: 'wrQ-dAQp0G0', kind: '공식 음원', dur: 187, mv: 'frooLFFYVbI' }, // Sugar Rush Ride (Japanese Version) / Official MV
+  'good-boy-gone-bad-jp': { id: '0HZ6VgwceWk', kind: '공식 음원', dur: 193, mv: 'EgBg5kIeN30' }, // Good Boy Gone Bad (Japanese Version) / Official MV
+  'moa-diary-jp': { id: 'R0kJ0eDKzHk', kind: '공식 음원', dur: 189 }, // MOA Diary (Dubaddu Wari Wari) (Japanese Version)
   'crown-jp': { id: 'o-Ong-FkjLU', kind: '공식 음원', dur: 231 }, // CROWN (Japanese Version)
   'run-away-jp': { id: '2u8ExBR-RbQ', kind: 'MV', dur: 220 }, // '9と4分の3番線で君を待つ (Run Away) [Japanese Ver.]' Official MV
   'angel-or-devil-jp': { id: 'XTUdPchmDgk', kind: '공식 음원', dur: 233 }, // Angel Or Devil (Japanese Version)

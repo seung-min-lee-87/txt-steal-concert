@@ -124,6 +124,11 @@ export const SONGS = [
   { id: 'higher-love', title: 'HIGHER LOVE', album: 'PERFECT STORM' },
   { id: 'angel-bite', title: 'Angel Bite', album: 'PERFECT STORM' },
   // 일본어 버전 응원법 (응원법 화면의 한국어/日本語 전환용, 곡 목록에는 안 나옴)
+  { id: 'beautiful-strangers-jp', title: 'Beautiful Strangers [Japanese Ver.]', album: '별의 장: TOGETHER', jp: true, jpOf: 'beautiful-strangers' },
+  { id: 'deja-vu-jp', title: 'Deja Vu [Japanese Ver.]', album: 'minisode 3: TOMORROW', jp: true, jpOf: 'deja-vu' },
+  { id: 'sugar-rush-ride-jp', title: 'Sugar Rush Ride [Japanese Ver.]', album: '이름의 장: TEMPTATION', jp: true, jpOf: 'sugar-rush-ride' },
+  { id: 'good-boy-gone-bad-jp', title: 'Good Boy Gone Bad [Japanese Ver.]', album: "minisode 2: Thursday's Child", jp: true, jpOf: 'good-boy-gone-bad' },
+  { id: 'moa-diary-jp', title: '교환일기 (MOA Diary) [Japanese Ver.]', short: 'MOA Diary [Japanese Ver.]', album: '혼돈의 장: FIGHT OR ESCAPE', jp: true, jpOf: 'moa-diary' },
   { id: 'crown-jp', title: 'ある日、頭からツノが生えた (CROWN) [Japanese Ver.]', short: 'CROWN [Japanese Ver.]', album: '꿈의 장: STAR', jp: true, jpOf: 'crown' },
   { id: 'run-away-jp', title: '9と4分の3番線で君を待つ (Run Away) [Japanese Ver.]', short: 'Run Away [Japanese Ver.]', album: '꿈의 장: MAGIC', jp: true, jpOf: 'run-away' },
   { id: 'angel-or-devil-jp', title: 'Angel Or Devil [Japanese Ver.]', album: '꿈의 장: MAGIC', jp: true, jpOf: 'angel-or-devil' },

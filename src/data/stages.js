@@ -7,6 +7,7 @@ import { isEn, tr } from '../lib/i18n'
 // first: true 를 붙이면 그 무대 영상이 맨 앞 버튼(처음 열었을 때 나오는 영상)이 된다.
 // 관객이 있던 시기(2019~2020.2, 2022.5~) 방송사 공식 채널 영상만 골랐다.
 export const STAGES = {
+  'moa-diary-jp': [{ id: 'J5UOPM3f8NA', show: 'TOKYO DOME', label: '📣 도쿄돔 콘서트', note: '🎤 도쿄돔 콘서트 영상이에요. 팬들 응원 소리를 들으며 따라 해 보세요.' }],
   'angel-bite': [{ id: 'WdfGrwyNtCY', show: '인기가요', date: '2026-11-29' }],
   'magic': [{ id: 'UdtLBpFJE5c', show: '엠카운트다운', date: '2021-06-17' }],
   'no-rules': [

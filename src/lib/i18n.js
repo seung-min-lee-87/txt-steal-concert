@@ -149,6 +149,8 @@ const EN = {
   '사용자 정리 셋리스트 (2026.12.20 후쿠오카 2일차)': 'Fan-compiled setlist (Fukuoka Day 2, Dec 20, 2026)',
   '사용자 정리 셋리스트 (2026.12.19 후쿠오카 1일차)': 'Fan-compiled setlist (Fukuoka Day 1, Dec 19, 2026)',
   '가사 언어': 'Lyrics language',
+  '📣 도쿄돔 콘서트': '📣 Tokyo Dome concert',
+  '🎤 도쿄돔 콘서트 영상이에요. 팬들 응원 소리를 들으며 따라 해 보세요.': '🎤 Tokyo Dome concert footage. Follow along with the fans cheering.',
   'TXT 일본 공식 사이트 응원방법 (캡처 제공) · 가사·시간: lrclib.net': 'TXT Japan official site fanchant guide · lyrics & timing: lrclib.net',
   'TXT 일본 공식 사이트 응원방법 (txt-official.jp)': 'TXT Japan official site fanchant guide (txt-official.jp)',
   '사용자 정리 셋리스트 (2026.12.19–20 후쿠오카 2회)': 'Fan-compiled setlist (Fukuoka, Dec 19–20, 2026)',
