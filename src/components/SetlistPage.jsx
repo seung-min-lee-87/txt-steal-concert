@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SongTitle from './SongTitle'
 import { SETLISTS, APPEARANCES, TOURS } from '../data/setlists'
 import { SONGS, SONG_MAP } from '../data/songs'
 import Badges, { Legend } from './Badges'
@@ -178,7 +179,7 @@ function SongRow({ song, go, num, jpVer, by, day, hasCheer, full = false }) {
       {num != null && <span className="num">{num}</span>}
       <span className="song-main">
         <span className="song-title">
-          {full ? song.title : song.short || song.title}
+          <SongTitle song={song} full={full} sub={full} />
           {jpVer && <span className="ver"> (Japanese ver.)</span>}
           {by && <span className="by"> ({trData(by)})</span>}
           {day && <span className="day-tag">{day}</span>}

@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import SongTitle from './SongTitle'
+import { songTitle } from '../lib/titles'
 import { SONG_MAP } from '../data/songs'
 import { APPEARANCES } from '../data/setlists'
 import { CHANT_ORDER, JP_BASE, JP_VERSIONS, CHANT_SOURCE, PUBLISHED_SYNC, TIMING_SOURCE, chantMeta, pickAnchor, videoOffset } from '../data/cheers'
@@ -89,7 +91,7 @@ function ChantList({ go }) {
       if (filter === 'past' && !APPEARANCES[s.id]) return false
       if (filter === 'title' && !s.title_) return false
       if (filter === 'synced' && !isSynced(s.id)) return false
-      if (q && !(s.title + (s.short || '')).toLowerCase().includes(q.toLowerCase())) return false
+      if (q && !(s.title + (s.short || '') + songTitle(s).main).toLowerCase().includes(q.toLowerCase())) return false
       return true
     })
     const out = []
@@ -145,7 +147,7 @@ function ChantList({ go }) {
                   >
                     <span className="song-main">
                       <span className="song-title">
-                        {song.title}
+                        <SongTitle song={song} />
                         {JP_VERSIONS[song.id] && <span className="day-tag">日本語</span>}
                       </span>
                       <span className="chant-meta">
@@ -256,7 +258,7 @@ function ChantDetail({ song, go }) {
           {tr('← 응원법 전체')}
         </button>
         <p className="kicker">Fanchant Guide</p>
-        <h1 className="page-title">{song.title}</h1>
+        <h1 className="page-title"><SongTitle song={song} /></h1>
         <p className="chant-album">
           <AlbumChip album={song.album} />
         </p>
@@ -411,14 +413,14 @@ function ChantDetail({ song, go }) {
         <nav className="prev-next">
           {prev ? (
             <button className="text-link" onClick={() => go(`#/chant/${prev.id}`)}>
-              ← {prev.short || prev.title}
+              ← {songTitle(prev, false).main}
             </button>
           ) : (
             <span />
           )}
           {next && (
             <button className="text-link" onClick={() => go(`#/chant/${next.id}`)}>
-              {next.short || next.title} →
+              {songTitle(next, false).main} →
             </button>
           )}
         </nav>

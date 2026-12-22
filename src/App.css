@@ -596,3 +596,7 @@ select.lang-toggle option { color: #111; background: #fff; }
 .rom { display: block; margin-top: 2px; font-size: .78em; font-weight: 600; color: var(--sky); opacity: .85; letter-spacing: .01em; }
 .day-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--sky); color: #08240f; font-size: 11px; font-weight: 700; vertical-align: 2px; }
 .lang-seg { display: grid; grid-template-columns: 1fr 1fr; max-width: 240px; margin: 10px 0 4px; }
+
+/* 영어·일본어 모드: 한글 곡 제목을 작게 같이 */
+.title-ko { display: block; margin-top: 2px; font-size: .62em; font-weight: 500; opacity: .6; letter-spacing: 0; line-height: 1.35; }
+.song-title .title-ko, .song-row .title-ko { font-size: .8em; }
