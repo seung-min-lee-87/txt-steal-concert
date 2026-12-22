@@ -162,6 +162,7 @@ const EN = {
   '사용자 정리 셋리스트 (2026.12.20 후쿠오카 2일차)': 'Fan-compiled setlist (Fukuoka Day 2, Dec 20, 2026)',
   '사용자 정리 셋리스트 (2026.12.19 후쿠오카 1일차)': 'Fan-compiled setlist (Fukuoka Day 1, Dec 19, 2026)',
   '가사 언어': 'Lyrics language',
+  조정: 'Adjust',
   '📝 {city} 세트리스트 (최신)': '📝 {city} setlist (latest)',
   '+ 북미·유럽 더 보기': '+ Show North America & Europe',
   'ℹ️ 아이콘 설명': 'ℹ️ Icon guide',

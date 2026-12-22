@@ -192,6 +192,9 @@ function ChantDetail({ song, go }) {
   const [calibrating, setCalibrating] = useState(false)
   const [follow, setFollow] = useState(() => loadJSON('chant-follow', true))
   const [showPron, setShowPron] = useState(() => loadJSON('show-pron', true))
+  // 「보는 법」: 처음 한 번은 펼치고, 그 뒤로 휴대폰에서는 접어 둔다 (넓은 화면은 항상 펼침)
+  const [legendOpen] = useState(() => !loadJSON('seen-legend', false) || window.matchMedia('(min-width: 900px)').matches)
+  useEffect(() => saveJSON('seen-legend', true), [])
   const hasPron = cues.some((c) => c.pron)
   // 영어 모드: 응원 부분 아래에 영어 발음(로마자)
   const [showRom, setShowRom] = useState(() => loadJSON('show-rom', true))
@@ -321,7 +324,10 @@ function ChantDetail({ song, go }) {
         </div>
 
         <div className="card legend-card">
-          <h3>{tr('보는 법')}</h3>
+          <details className="legend-fold" open={legendOpen}>
+          <summary>
+            <h3>{tr('보는 법')}</h3>
+          </summary>
           <ul>
             <li>
               <span className="lg fan">{tr('파란 굵은 줄')}</span> {tr('다 같이 외쳐요')}
@@ -342,6 +348,7 @@ function ChantDetail({ song, go }) {
               {tr('멤버 가사 위로 팬이 대신 외쳐요')}
             </li>
           </ul>
+          </details>
           {synced && vid && (
             <SyncCalibrator
               anchor={anchor}

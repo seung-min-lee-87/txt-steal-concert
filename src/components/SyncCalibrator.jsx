@@ -5,6 +5,8 @@ import { tr } from '../lib/i18n'
 
 // 사람이 듣고 누르기까지 걸리는 시간 (초)
 export const REACTION = 0.2
+// 넓은 화면(PC)에서는 조정 버튼을 펼쳐 둔다
+const WIDE = () => typeof window !== 'undefined' && window.matchMedia('(min-width: 900px)').matches
 
 export function calibrate(anchor, player, setOffset) {
   if (!anchor) return
@@ -18,10 +20,11 @@ export default function SyncCalibrator({ anchor, player, offset, sure, setOffset
 
   if (!calibrating && sure) {
     return (
-      <div className="calib ok">
-        <p>
+      <details className="calib ok" open={WIDE()}>
+        <summary>
           {tr('✓ 영상과 맞춰져 있어요')} <span className="calib-num">{tr('보정 {v}초', { v: (offset > 0 ? '+' : '') + offset.toFixed(1) })}</span>
-        </p>
+          <span className="calib-more">{tr('조정')}</span>
+        </summary>
         <div className="sync-actions">
           <button className="btn small ghost" onClick={() => nudge(-0.3)} title={tr('응원법이 늦게 나오면')}>
             {tr('◀ 0.3초 빨리')}
@@ -38,7 +41,7 @@ export default function SyncCalibrator({ anchor, player, offset, sure, setOffset
             </button>
           )}
         </div>
-      </div>
+      </details>
     )
   }
 

@@ -608,3 +608,17 @@ select.lang-toggle option { color: #111; background: #fff; }
 .legend-toggle[open] > summary { margin-bottom: 8px; }
 /* 다른 도시 더 보기 */
 .more-areas { margin: 10px 0 4px; font-size: 13px; padding: 6px 14px; }
+
+/* 응원법 화면: 「보는 법」 접기, 맞춰진 싱크는 한 줄로 */
+.legend-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.legend-fold > summary::-webkit-details-marker, .calib.ok > summary::-webkit-details-marker { display: none; }
+.legend-fold > summary h3 { margin: 0; }
+.legend-fold > summary::after { content: '▾'; font-size: 13px; opacity: .6; }
+.legend-fold[open] > summary::after { content: '▴'; }
+.legend-fold:not([open]) { margin-bottom: 10px; }
+.legend-fold[open] > summary { margin-bottom: 6px; }
+.calib.ok > summary { list-style: none; cursor: pointer; }
+.calib.ok[open] > summary { margin-bottom: 8px; }
+.calib-more { float: right; font-size: 12px; opacity: .7; }
+.calib-more::after { content: ' ▾'; }
+.calib.ok[open] .calib-more::after { content: ' ▴'; }
