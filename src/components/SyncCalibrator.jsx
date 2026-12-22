@@ -23,7 +23,7 @@ export default function SyncCalibrator({ anchor, player, offset, sure, setOffset
       <details className="calib ok" open={WIDE()}>
         <summary>
           {tr('✓ 영상과 맞춰져 있어요')} <span className="calib-num">{tr('보정 {v}초', { v: (offset > 0 ? '+' : '') + offset.toFixed(1) })}</span>
-          <span className="calib-more">{tr('조정')}</span>
+          <span className="calib-more">{tr('싱크 맞추기')}</span>
         </summary>
         <div className="sync-actions">
           <button className="btn small ghost" onClick={() => nudge(-0.3)} title={tr('응원법이 늦게 나오면')}>
