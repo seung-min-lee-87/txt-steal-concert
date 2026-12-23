@@ -193,6 +193,10 @@ function kanaSyllable(row, vi) {
     if (v === 'e') return rowKana(row, 'e')
     return rowKana(row === 't' ? 'ch' : row === 'd' ? 'j' : row, 'i').replace(/[ィ]$/, '') + SMALL[v]
   }
+  // 자음 + ㅢ는 ㅣ로 소리 난다: 희 → ヒ
+  if (vi === 19 && row !== '') return rowKana(row, 'i')
+  // 쉬 → シュィ (スィ는 씨처럼 들린다)
+  if (row === 's' && v === 'i') return 'シュィ'
   // w: 와 → ワ, 과 → グァ, 위 → ウィ
   if (row === '') return { a: 'ワ', i: 'ウィ', e: 'ウェ', o: 'ウォ' }[v]
   return rowKana(row, 'u') + SMALLV[v]
@@ -226,15 +230,21 @@ export function katakana(text) {
     .join('')
 }
 
-// 응원 부분의 가타카나 읽기. 한글이 없으면 null
+// 응원 부분의 가타카나 읽기. 화면에서 괄호로 감싸므로 원문의 괄호·따옴표는 뺀다: (날개) → ナルゲ
+// 한글이 없으면 null
 export function kanaReading(text) {
-  return hasHangul(text) ? katakana(text.trim()) : null
+  if (!hasHangul(text)) return null
+  return katakana(text.replace(/[()]/g, ' ').replace(/^['"\s]+|['",\s]+$/g, '').replace(/\s+/g, ' ').replace(/ ([,!?])/g, '$1'))
 }
+
+// 일본어 가사가 섞인 줄. 이런 줄의 한글은 일본어의 한글 읽기라서 가타카나로 다시 옮기지 않는다
+const hasJapanese = (t) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(t)
 
 // 응원 부분만 가타카나로 (fanRomaja와 같은 기준). 한글이 없으면 null
 export function fanKana(cue) {
+  if (hasJapanese(cue.text)) return null
   const clean = (t) => t.replace(/~[^~]*~/g, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim()
   const parts = cue.fan ? [clean(cue.text)] : [...cue.text.matchAll(/\{([^}]*)\}/g)].map((m) => m[1].trim())
   const ko = parts.filter(hasHangul)
-  return ko.length ? ko.map(katakana).join(' / ') : null
+  return ko.length ? ko.map(kanaReading).join(' / ') : null
 }

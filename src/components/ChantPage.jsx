@@ -204,7 +204,7 @@ function ChantDetail({ song, go }) {
   // 일본곡은 가사가 일본어라 로마자는 붙이지 않는다
   // 일본어 모드: 응원 부분 아래에 가타카나 읽기
   const ja = isJa()
-  const roms = useMemo(() => (song.jp ? [] : cues.map(ja ? fanKana : fanRomaja)), [cues, song.jp, ja])
+  const roms = useMemo(() => (ja ? cues.map(fanKana) : song.jp ? [] : cues.map(fanRomaja)), [cues, song.jp, ja])
   const hasRom = (isEn() || ja) && roms.some(Boolean)
   const kanaInline = ja && hasRom && showRom
   const listRef = useRef(null)
@@ -442,8 +442,8 @@ function ChantDetail({ song, go }) {
                 }}
               >
                 {/* 일본어: 줄바꿈 없이 응원 글자 바로 뒤 괄호로. 줄 전체가 응원이면 줄 끝에 한 번 */}
-                <CueText text={c.text} read={kanaInline && !c.fan ? kanaReading : undefined} />
-                {kanaInline && c.fan && roms[i] && <span className="rom-inline">({roms[i].replace(/^\(([^()]*)\)$/, '$1')})</span>}
+                <CueText text={c.text} read={kanaInline && !c.fan && roms[i] ? kanaReading : undefined} />
+                {kanaInline && c.fan && roms[i] && <span className="rom-inline">({roms[i]})</span>}
                 {showPron && !ja && c.pron && (
                   <span className="pron">
                     <CueText text={c.pron} />
