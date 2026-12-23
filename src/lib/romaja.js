@@ -226,6 +226,11 @@ export function katakana(text) {
     .join('')
 }
 
+// 응원 부분의 가타카나 읽기. 한글이 없으면 null
+export function kanaReading(text) {
+  return hasHangul(text) ? katakana(text.trim()) : null
+}
+
 // 응원 부분만 가타카나로 (fanRomaja와 같은 기준). 한글이 없으면 null
 export function fanKana(cue) {
   const clean = (t) => t.replace(/~[^~]*~/g, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim()
